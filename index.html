@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residencial Don Octavio I | Archomhega - San Cristóbal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #B8860B;
+            --gold-light: #DAA520;
+            --gold-dark: #8B6914;
+            --navy: #0C1929;
+            --navy-light: #1a3a5c;
+            --white: #FFFFFF;
+            --light: #F8F9FA;
+            --gray: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+        /* PRELOADER */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--navy);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; }
+        .loader-logo { font-family: 'Cormorant Garamond', serif; font-size: 3rem; color: var(--white); margin-bottom: 10px; }
+        .loader-logo span { color: var(--gold); }
+        .loader-bar { width: 200px; height: 3px; background: rgba(255,255,255,0.2); border-radius: 3px; overflow: hidden; }
+        .loader-progress { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); animation: load 2s ease-out forwards; }
+        @keyframes load { from { width: 0; } to { width: 100%; } }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s;
+        }
+        nav.scrolled { background: rgba(12, 25, 41, 0.98); backdrop-filter: blur(10px); padding: 0.7rem 0; }
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+        .logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--navy); font-size: 1rem; }
+        .logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--white); font-weight: 600; }
+        .logo-text span { color: var(--gold); }
+        
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy) !important; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        .hero-slide.active { opacity: 1; }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(12,25,41,0.5) 0%, rgba(12,25,41,0.7) 50%, rgba(12,25,41,0.9) 100%);
+            z-index: 3;
+        }
+        
+        .hero-decor {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .decor-circle {
+            position: absolute;
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            border-radius: 50%;
+            animation: pulse-ring 4s ease-out infinite;
+        }
+        .decor-circle:nth-child(1) { width: 400px; height: 400px; top: 10%; left: -200px; }
+        .decor-circle:nth-child(2) { width: 300px; height: 300px; bottom: 20%; right: -150px; animation-delay: 1s; }
+        .decor-circle:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 10%; animation-delay: 2s; }
+        @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 50% { opacity: 0.2; } 100% { transform: scale(1.3); opacity: 0; } }
+        
+        .decor-square {
+            position: absolute;
+            border: 1px solid rgba(184, 134, 11, 0.2);
+            animation: rotate-square 20s linear infinite;
+        }
+        .decor-square:nth-child(4) { width: 150px; height: 150px; top: 20%; right: 20%; }
+        .decor-square:nth-child(5) { width: 100px; height: 100px; bottom: 30%; left: 15%; animation-direction: reverse; }
+        @keyframes rotate-square { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(184, 134, 11, 0.2);
+            border: 1px solid rgba(184, 134, 11, 0.5);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease 0.3s both;
+        }
+        .hero-badge i { color: var(--gold); }
+        .hero-badge span { color: var(--gold-light); font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        .hero-title span { color: var(--gold); }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.7s both;
+        }
+        
+        .hero-location {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+        .hero-location i { color: var(--gold); }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin: 2.5rem 0;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+        .stat { text-align: center; }
+        .stat-value { font-size: 3.5rem; font-weight: 700; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
+        .stat-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease 1s both;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4); }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.4);
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+        .hero-scroll span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+        /* SECTIONS */
+        section { padding: 6rem 0; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
+        
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag { display: inline-block; background: rgba(184, 134, 11, 0.1); color: var(--gold); padding: 0.5rem 1.5rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+        .section-title { font-size: 3rem; color: var(--navy); margin-bottom: 1rem; }
+        .section-subtitle { color: var(--gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* PROYECTO */
+        #proyecto { background: var(--white); }
+        .proyecto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .proyecto-image { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .proyecto-image img { width: 100%; height: auto; display: block; }
+        .proyecto-badge { position: absolute; bottom: 20px; left: 20px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); padding: 0.8rem 1.5rem; border-radius: 10px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        
+        .proyecto-info h3 { font-size: 2.2rem; color: var(--navy); margin-bottom: 1.5rem; }
+        .proyecto-info p { color: var(--gray); margin-bottom: 1.5rem; font-size: 1.05rem; }
+        
+        .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+        .feature-item { display: flex; align-items: center; gap: 12px; padding: 1rem; background: var(--light); border-radius: 12px; }
+        .feature-icon { width: 45px; height: 45px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--navy); }
+        .feature-text strong { display: block; color: var(--navy); font-size: 1rem; }
+        .feature-text span { font-size: 0.85rem; color: var(--gray); }
+
+        /* APARTAMENTO */
+        #apartamento { background: var(--navy); color: var(--white); }
+        #apartamento .section-tag { background: rgba(184, 134, 11, 0.2); }
+        #apartamento .section-title { color: var(--white); }
+        #apartamento .section-subtitle { color: rgba(255,255,255,0.7); }
+        
+        .apartamento-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: start; }
+        
+        .plano-container { background: var(--white); border-radius: 20px; overflow: hidden; }
+        .plano-tabs { display: flex; background: var(--light); }
+        .plano-tab { flex: 1; padding: 1rem; border: none; background: transparent; cursor: pointer; font-weight: 600; color: var(--gray); transition: all 0.3s; font-family: 'Outfit', sans-serif; }
+        .plano-tab.active { background: var(--white); color: var(--navy); }
+        .plano-tab:hover { color: var(--navy); }
+        .plano-content { padding: 1rem; }
+        .plano-content img { width: 100%; height: auto; display: block; border-radius: 10px; }
+        .plano-section { display: none; }
+        .plano-section.active { display: block; }
+        
+        .specs-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; }
+        .specs-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .tipo-badge { display: inline-block; background: var(--gold); color: var(--navy); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.5rem; }
+        
+        .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .spec-box { background: rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 12px; text-align: center; }
+        .spec-box i { color: var(--gold); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .spec-box .value { display: block; font-size: 1.3rem; font-weight: 700; }
+        .spec-box .label { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+        
+        .amenities-list { list-style: none; margin-bottom: 2rem; }
+        .amenities-list li { display: flex; align-items: center; gap: 10px; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .amenities-list li:last-child { border-bottom: none; }
+        .amenities-list i { color: var(--gold); width: 20px; }
+        
+        .precio-box { background: linear-gradient(135deg, rgba(184, 134, 11, 0.2), rgba(184, 134, 11, 0.05)); border: 1px solid var(--gold); border-radius: 15px; padding: 1.5rem; text-align: center; }
+        .precio-desde { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+        .precio-valor { font-size: 2.5rem; font-weight: 700; color: var(--gold); }
+        .precio-ahorro { display: inline-block; background: var(--success); color: var(--white); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-top: 0.5rem; }
+
+        /* UNIDADES */
+        #unidades { background: var(--light); }
+        
+        .edificios-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        
+        .edificio-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .edificio-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .edificio-card.selected { border: 3px solid var(--gold); box-shadow: 0 0 30px rgba(184, 134, 11, 0.3); }
+        
+        .edificio-header { background: var(--navy); color: var(--white); padding: 1rem; text-align: center; }
+        .edificio-header h4 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+        .edificio-header span { font-size: 0.8rem; opacity: 0.7; }
+        
+        .pisos-list { padding: 1rem; }
+        .piso-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; border-radius: 8px; font-size: 0.85rem; transition: all 0.3s; cursor: pointer; }
+        .piso-item:last-child { margin-bottom: 0; }
+        
+        .piso-item.disponible { background: rgba(40, 167, 69, 0.1); color: var(--success); }
+        .piso-item.disponible:hover { background: var(--success); color: var(--white); }
+        .piso-item.reservado { background: rgba(255, 193, 7, 0.15); color: #856404; }
+        .piso-item.vendido { background: rgba(220, 53, 69, 0.1); color: var(--danger); cursor: not-allowed; opacity: 0.7; }
+        
+        .piso-status { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 4px; }
+        .piso-item.disponible .piso-status { background: var(--success); color: var(--white); }
+        .piso-item.reservado .piso-status { background: var(--warning); color: #333; }
+        .piso-item.vendido .piso-status { background: var(--danger); color: var(--white); }
+        
+        .leyenda { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .leyenda-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+        .leyenda-color { width: 20px; height: 20px; border-radius: 4px; }
+        .leyenda-color.disponible { background: var(--success); }
+        .leyenda-color.reservado { background: var(--warning); }
+        .leyenda-color.vendido { background: var(--danger); }
+        
+        .unidad-detail { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); display: none; margin-top: 2rem; }
+        .unidad-detail.active { display: block; animation: slideIn 0.5s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .detail-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #eee; }
+        .detail-header h3 { font-size: 1.8rem; color: var(--navy); }
+        .close-btn { width: 40px; height: 40px; border: none; background: var(--light); border-radius: 50%; cursor: pointer; font-size: 1.2rem; color: var(--gray); transition: all 0.3s; }
+        .close-btn:hover { background: var(--danger); color: var(--white); }
+        
+        .detail-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        
+        .detail-specs h4 { color: var(--navy); margin-bottom: 1rem; font-family: 'Outfit', sans-serif; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .detail-item { background: var(--light); padding: 1rem; border-radius: 10px; text-align: center; }
+        .detail-item i { color: var(--gold); font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .detail-item strong { display: block; color: var(--navy); }
+        .detail-item span { font-size: 0.8rem; color: var(--gray); }
+        
+        .detail-pricing { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: var(--white); padding: 2rem; border-radius: 15px; }
+        .detail-pricing h4 { margin-bottom: 1rem; }
+        .price-original { text-decoration: line-through; color: rgba(255,255,255,0.6); font-size: 1.1rem; }
+        .price-final { font-size: 2.5rem; font-weight: 700; color: var(--gold); margin: 0.5rem 0; }
+        .price-savings { display: inline-block; background: var(--success); padding: 0.4rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        
+        .btn-reservar { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); border: none; padding: 1rem; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-reservar:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(184, 134, 11, 0.4); }
+
+        /* GALERIA */
+        #galeria { background: var(--white); }
+        
+        .galeria-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .galeria-tab { padding: 0.8rem 1.5rem; border: 2px solid #e0e0e0; background: var(--white); border-radius: 50px; cursor: pointer; font-weight: 600; color: var(--gray); transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+        .galeria-tab:hover { border-color: var(--navy); color: var(--navy); }
+        .galeria-tab.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+        
+        .galeria-content { display: none; }
+        .galeria-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .galeria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .galeria-item { position: relative; border-radius: 15px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .galeria-item:hover img { transform: scale(1.1); }
+        .galeria-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: var(--white); transform: translateY(100%); transition: transform 0.4s; }
+        .galeria-item:hover .galeria-overlay { transform: translateY(0); }
+        .galeria-overlay h4 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .galeria-overlay p { font-size: 0.85rem; opacity: 0.8; }
+        
+        .galeria-video { grid-column: span 3; aspect-ratio: 16/9; border-radius: 15px; overflow: hidden; }
+        .galeria-video video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* UBICACION */
+        #ubicacion { background: var(--light); }
+        .ubicacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .ubicacion-map { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); height: 450px; }
+        .ubicacion-map iframe { width: 100%; height: 100%; border: none; }
+        
+        .ubicacion-info h3 { font-size: 2rem; color: var(--navy); margin-bottom: 1.5rem; }
+        .ubicacion-address { display: flex; gap: 15px; background: var(--white); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .ubicacion-address i { font-size: 1.5rem; color: var(--gold); margin-top: 3px; }
+        .ubicacion-address strong { display: block; color: var(--navy); font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .ubicacion-address p { color: var(--gray); }
+        
+        .puntos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .punto-item { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 1rem; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
+        .punto-item:hover { transform: translateX(5px); }
+        .punto-icon { width: 45px; height: 45px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .punto-text strong { display: block; color: var(--navy); font-size: 0.9rem; }
+        .punto-text span { color: var(--gold); font-weight: 600; font-size: 0.85rem; }
+
+        /* CONTACTO */
+        #contacto { background: var(--white); }
+        .contacto-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+        
+        .contacto-info { background: var(--navy); color: var(--white); padding: 3rem; border-radius: 20px; position: relative; overflow: hidden; }
+        .contacto-info::before { content: ''; position: absolute; top: -50%; right: -50%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(184, 134, 11, 0.2) 0%, transparent 70%); }
+        .contacto-info h3 { font-size: 1.8rem; margin-bottom: 2rem; position: relative; }
+        
+        .info-item { display: flex; gap: 15px; margin-bottom: 1.5rem; position: relative; }
+        .info-icon { width: 50px; height: 50px; background: rgba(184, 134, 11, 0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; flex-shrink: 0; }
+        .info-content h4 { font-size: 1rem; margin-bottom: 0.3rem; font-family: 'Outfit', sans-serif; }
+        .info-content p { color: rgba(255,255,255,0.7); }
+        .info-content a { color: var(--gold); text-decoration: none; font-weight: 600; }
+        
+        .contacto-form { background: var(--light); padding: 3rem; border-radius: 20px; }
+        .contacto-form h3 { font-size: 1.8rem; color: var(--navy); margin-bottom: 2rem; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--navy); font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: all 0.3s; font-family: 'Outfit', sans-serif; background: var(--white); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        
+        .btn-submit { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); border: none; padding: 1.2rem; font-size: 1rem; font-weight: 700; border-radius: 50px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(184, 134, 11, 0.4); }
+
+        /* FOOTER */
+        footer { background: var(--navy); color: var(--white); padding: 4rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .footer-brand h3 span { color: var(--gold); }
+        .footer-brand p { color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 1.5rem; }
+        
+        .footer-col h4 { font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--gold); font-family: 'Outfit', sans-serif; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.8rem; }
+        .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s; font-size: 0.95rem; cursor: pointer; }
+        .footer-col a:hover { color: var(--gold); }
+        
+        .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        .footer-bottom p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.8rem; box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4); cursor: pointer; z-index: 999; transition: all 0.3s; text-decoration: none; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* ADMIN BUTTON */
+        .admin-float { position: fixed; bottom: 100px; right: 30px; width: 50px; height: 50px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; box-shadow: 0 5px 20px rgba(0,0,0,0.3); cursor: pointer; z-index: 999; transition: all 0.3s; border: none; }
+        .admin-float:hover { background: var(--gold); color: var(--navy); }
+
+        /* ADMIN PANEL */
+        .admin-panel { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center; padding: 2rem; }
+        .admin-panel.active { display: flex; }
+        .admin-content { background: var(--white); border-radius: 20px; padding: 2rem; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        .admin-content h3 { color: var(--navy); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .admin-content h3 i { color: var(--gold); }
+        
+        .admin-login { margin-bottom: 1.5rem; }
+        .admin-login input { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; margin-bottom: 1rem; }
+        .admin-login button { width: 100%; padding: 1rem; background: var(--navy); color: var(--white); border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        
+        .admin-controls { display: none; }
+        .admin-controls.active { display: block; }
+        
+        .admin-select { margin-bottom: 1rem; }
+        .admin-select label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--navy); }
+        .admin-select select { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; }
+        
+        .status-buttons { display: flex; gap: 0.5rem; margin: 1.5rem 0; }
+        .status-btn { flex: 1; padding: 1rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .status-btn.disponible { background: rgba(40, 167, 69, 0.2); color: var(--success); }
+        .status-btn.disponible:hover, .status-btn.disponible.active { background: var(--success); color: var(--white); }
+        .status-btn.reservado { background: rgba(255, 193, 7, 0.2); color: #856404; }
+        .status-btn.reservado:hover, .status-btn.reservado.active { background: var(--warning); color: #333; }
+        .status-btn.vendido { background: rgba(220, 53, 69, 0.2); color: var(--danger); }
+        .status-btn.vendido:hover, .status-btn.vendido.active { background: var(--danger); color: var(--white); }
+        
+        .admin-actions { display: flex; gap: 1rem; }
+        .btn-save { flex: 1; padding: 1rem; background: var(--success); color: var(--white); border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .btn-close-admin { flex: 1; padding: 1rem; background: var(--light); color: var(--gray); border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+        /* LIGHTBOX */
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 10000; align-items: center; justify-content: center; padding: 2rem; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; width: 50px; height: 50px; background: var(--white); border: none; border-radius: 50%; cursor: pointer; font-size: 1.5rem; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .edificios-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .hero-title { font-size: 3rem; }
+            .hero-stats { gap: 2rem; }
+            .stat-value { font-size: 2.5rem; }
+            .proyecto-grid, .apartamento-grid, .ubicacion-grid, .contacto-grid { grid-template-columns: 1fr; }
+            .edificios-grid { grid-template-columns: repeat(2, 1fr); }
+            .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+            .galeria-video { grid-column: span 2; }
+            .detail-content { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-stats { flex-direction: column; gap: 1rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .section-title { font-size: 2rem; }
+            .edificios-grid { grid-template-columns: 1fr; }
+            .galeria-grid { grid-template-columns: 1fr; }
+            .galeria-video { grid-column: span 1; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-logo">Don Octavio <span>I</span></div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('inicio')">
+                <div class="logo-icon">DO</div>
+                <div class="logo-text">Don Octavio <span>I</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('proyecto')">Proyecto</a></li>
+                <li><a onclick="scrollToSection('apartamento')">Apartamento</a></li>
+                <li><a onclick="scrollToSection('unidades')">Unidades</a></li>
+                <li><a onclick="scrollToSection('galeria')">Galería</a></li>
+                <li><a onclick="scrollToSection('ubicacion')">Ubicación</a></li>
+                <li><a class="nav-cta" onclick="scrollToSection('contacto')">Contactar</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <video class="hero-video" autoplay muted loop playsinline poster="media/para_publicidad.png">
+            <source src="media/19__2_.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hero-slider">
+            <div class="hero-slide active" style="background-image: url('media/para_publicidad.png')"></div>
+            <div class="hero-slide" style="background-image: url('media/sala_comedor_cosina.png')"></div>
+            <div class="hero-slide" style="background-image: url('media/habitacion.png')"></div>
+            <div class="hero-slide" style="background-image: url('media/cocina.png')"></div>
+            <div class="hero-slide" style="background-image: url('media/sala.png')"></div>
+            <div class="hero-slide" style="background-image: url('media/VALLA_DE_NOCHE.png')"></div>
+        </div>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-decor">
+            <div class="decor-circle"></div>
+            <div class="decor-circle"></div>
+            <div class="decor-circle"></div>
+            <div class="decor-square"></div>
+            <div class="decor-square"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i>
+                <span>Proyecto 100% Financiado</span>
+            </div>
+            
+            <h1 class="hero-title">Residencial<br><span>Don Octavio I</span></h1>
+            <p class="hero-subtitle">Apartamentos de 3 habitaciones con acabados de lujo</p>
+            
+            <div class="hero-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Carretera Sánchez Km 2, junto a Plaza Aurora Mall • San Cristóbal</span>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value" data-count="24">0</div>
+                    <div class="stat-label">Unidades</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-count="6">0</div>
+                    <div class="stat-label">Edificios</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-count="3">0</div>
+                    <div class="stat-label">Habitaciones</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" data-count="8">0</div>
+                    <div class="stat-label">% Descuento</div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('unidades')">
+                    <i class="fas fa-building"></i> Ver Disponibilidad
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('contacto')">
+                    <i class="fab fa-whatsapp"></i> Contactar Ahora
+                </button>
+            </div>
+        </div>
+        
+        <div class="hero-scroll" onclick="scrollToSection('proyecto')">
+            <span>Descubre más</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- PROYECTO -->
+    <section id="proyecto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Conócenos</span>
+                <h2 class="section-title">El Proyecto</h2>
+                <p class="section-subtitle">Un desarrollo residencial diseñado para familias que buscan calidad de vida</p>
+            </div>
+            
+            <div class="proyecto-grid">
+                <div class="proyecto-image">
+                    <img src="media/para_publicidad.png" alt="Residencial Don Octavio I" loading="lazy">
+                    <div class="proyecto-badge">
+                        <i class="fas fa-hard-hat"></i> En Construcción
+                    </div>
+                </div>
+                
+                <div class="proyecto-info">
+                    <h3>Residencial Don Octavio I</h3>
+                    <p>Un exclusivo complejo de 6 edificios con 24 apartamentos de 3 habitaciones, diseñados con acabados premium. Ubicado estratégicamente junto a Plaza Aurora Mall.</p>
+                    <p>Cada edificio cuenta con 4 unidades: 3 apartamentos tipo en los pisos 1-3, y 1 Penthouse Dúplex exclusivo en los pisos 4-5.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-building"></i></div>
+                            <div class="feature-text">
+                                <strong>6 Edificios</strong>
+                                <span>Bloques A - F</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-home"></i></div>
+                            <div class="feature-text">
+                                <strong>24 Unidades</strong>
+                                <span>18 Aptos + 6 Penthouses</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div class="feature-text">
+                                <strong>130 - 220 m²</strong>
+                                <span>Área construida</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                            <div class="feature-text">
+                                <strong>Seguridad 24/7</strong>
+                                <span>Control de acceso</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="scrollToSection('apartamento')">
+                        <i class="fas fa-eye"></i> Ver Detalles
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APARTAMENTO -->
+    <section id="apartamento">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Tu Nuevo Hogar</span>
+                <h2 class="section-title">El Apartamento</h2>
+                <p class="section-subtitle">3 habitaciones, 2 baños, acabados de lujo y diseño funcional</p>
+            </div>
+            
+            <div class="apartamento-grid">
+                <div class="plano-container">
+                    <div class="plano-tabs">
+                        <button class="plano-tab active" onclick="showPlano('vista3d', this)">Vista 3D</button>
+                        <button class="plano-tab" onclick="showPlano('tecnico', this)">Plano Técnico</button>
+                        <button class="plano-tab" onclick="showPlano('vistas', this)">Vistas</button>
+                    </div>
+                    <div class="plano-content">
+                        <div class="plano-section active" id="vista3d">
+                            <img src="media/Escena_2.png" alt="Vista 3D del apartamento" loading="lazy">
+                        </div>
+                        <div class="plano-section" id="tecnico">
+                            <img src="media/plano_apartamento-1.png" alt="Plano técnico" loading="lazy">
+                        </div>
+                        <div class="plano-section" id="vistas">
+                            <img src="media/vistas_small.png" alt="Vistas arquitectónicas" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specs-card">
+                    <h3>Apartamento Tipo</h3>
+                    <span class="tipo-badge">3 Hab • 2 Baños • 130 m²</span>
+                    
+                    <div class="specs-grid">
+                        <div class="spec-box">
+                            <i class="fas fa-bed"></i>
+                            <span class="value">3</span>
+                            <span class="label">Habitaciones</span>
+                        </div>
+                        <div class="spec-box">
+                            <i class="fas fa-bath"></i>
+                            <span class="value">2</span>
+                            <span class="label">Baños</span>
+                        </div>
+                        <div class="spec-box">
+                            <i class="fas fa-car"></i>
+                            <span class="value">1</span>
+                            <span class="label">Parqueo</span>
+                        </div>
+                        <div class="spec-box">
+                            <i class="fas fa-ruler-combined"></i>
+                            <span class="value">130m²</span>
+                            <span class="label">Área Total</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="amenities-list">
+                        <li><i class="fas fa-check"></i> Sala / Comedor integrados</li>
+                        <li><i class="fas fa-check"></i> Cocina con mesón en mármol</li>
+                        <li><i class="fas fa-check"></i> Área de lavado independiente</li>
+                        <li><i class="fas fa-check"></i> Pisos en porcelanato</li>
+                        <li><i class="fas fa-check"></i> Pre-instalación A/C</li>
+                        <li><i class="fas fa-check"></i> Ventanas en vidrio templado</li>
+                    </ul>
+                    
+                    <div class="precio-box">
+                        <span class="precio-desde">Desde</span>
+                        <span class="precio-valor">$95,000</span>
+                        <span class="precio-ahorro"><i class="fas fa-tag"></i> Hasta 8% OFF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <section id="unidades">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Elige tu Unidad</span>
+                <h2 class="section-title">Disponibilidad</h2>
+                <p class="section-subtitle">Selecciona un edificio y piso para ver los detalles</p>
+            </div>
+            
+            <div class="leyenda">
+                <div class="leyenda-item"><div class="leyenda-color disponible"></div> Disponible</div>
+                <div class="leyenda-item"><div class="leyenda-color reservado"></div> Reservado</div>
+                <div class="leyenda-item"><div class="leyenda-color vendido"></div> Vendido</div>
+            </div>
+            
+            <div class="edificios-grid" id="edificiosGrid"></div>
+            
+            <div class="unidad-detail" id="unidadDetail">
+                <div class="detail-header">
+                    <h3 id="detailTitle">Edificio A - Piso 1</h3>
+                    <button class="close-btn" onclick="closeDetail()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-specs">
+                        <h4>Especificaciones</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <i class="fas fa-bed"></i>
+                                <strong id="detailHabs">3</strong>
+                                <span>Habitaciones</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-bath"></i>
+                                <strong id="detailBanos">2</strong>
+                                <span>Baños</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <strong id="detailArea">130 m²</strong>
+                                <span>Área Total</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-car"></i>
+                                <strong id="detailParqueo">1</strong>
+                                <span>Parqueo</span>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin-top: 1.5rem;">Incluye</h4>
+                        <ul class="amenities-list" style="color: #333;">
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Sala / Comedor</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Cocina con mesón</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Área de lavado</li>
+                            <li><i class="fas fa-check" style="color: var(--success);"></i> Pisos porcelanato</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-pricing">
+                        <h4>Precio con Descuento</h4>
+                        <div class="price-original" id="detailPrecioBase">$103,093</div>
+                        <div class="price-final" id="detailPrecioFinal">$95,000</div>
+                        <div class="price-savings" id="detailAhorro"><i class="fas fa-tag"></i> Ahorras $8,093</div>
+                        
+                        <button class="btn-reservar" onclick="reservarUnidad()">
+                            <i class="fab fa-whatsapp"></i> Reservar Esta Unidad
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Visualiza</span>
+                <h2 class="section-title">Galería del Proyecto</h2>
+                <p class="section-subtitle">Explora cada espacio de tu futuro hogar</p>
+            </div>
+            
+            <div class="galeria-tabs">
+                <button class="galeria-tab active" onclick="showGallery('interiores', this)">
+                    <i class="fas fa-couch"></i> Interiores
+                </button>
+                <button class="galeria-tab" onclick="showGallery('exteriores', this)">
+                    <i class="fas fa-building"></i> Exteriores
+                </button>
+                <button class="galeria-tab" onclick="showGallery('planos', this)">
+                    <i class="fas fa-drafting-compass"></i> Planos
+                </button>
+                <button class="galeria-tab" onclick="showGallery('video', this)">
+                    <i class="fas fa-play-circle"></i> Video
+                </button>
+            </div>
+            
+            <div class="galeria-content active" id="galeria-interiores">
+                <div class="galeria-grid">
+                    <div class="galeria-item" onclick="openLightbox('media/sala_comedor_cosina.png')">
+                        <img src="media/sala_comedor_cosina.png" alt="Sala Comedor Cocina" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Sala / Comedor / Cocina</h4>
+                            <p>Espacios integrados con acabados premium</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/sala.png')">
+                        <img src="media/sala.png" alt="Sala de Estar" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Sala de Estar</h4>
+                            <p>Amplios ventanales con luz natural</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/cocina.png')">
+                        <img src="media/cocina.png" alt="Cocina" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Cocina</h4>
+                            <p>Gabinetes en madera, mesón mármol</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/habitacion.png')">
+                        <img src="media/habitacion.png" alt="Habitación Principal" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Habitación Principal</h4>
+                            <p>Closet empotrado, pisos porcelanato</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/Escena_2.png')">
+                        <img src="media/Escena_2.png" alt="Vista 3D" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Vista 3D Completa</h4>
+                            <p>Distribución del apartamento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="galeria-content" id="galeria-exteriores">
+                <div class="galeria-grid">
+                    <div class="galeria-item" onclick="openLightbox('media/para_publicidad.png')">
+                        <img src="media/para_publicidad.png" alt="Fachada" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Fachada Principal</h4>
+                            <p>Vista frontal del conjunto</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/VALLA_DE_NOCHE.png')">
+                        <img src="media/VALLA_DE_NOCHE.png" alt="Vista Nocturna" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Vista Nocturna</h4>
+                            <p>Junto a Plaza Aurora Mall</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/plano_conjunto_small.png')">
+                        <img src="media/plano_conjunto_small.png" alt="Plano Conjunto" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Plano de Conjunto</h4>
+                            <p>Distribución de los 6 edificios</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="galeria-content" id="galeria-planos">
+                <div class="galeria-grid">
+                    <div class="galeria-item" onclick="openLightbox('media/Escena_2.png')">
+                        <img src="media/Escena_2.png" alt="Plano 3D" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Plano 3D</h4>
+                            <p>Vista isométrica del apartamento</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/plano_apartamento-1.png')">
+                        <img src="media/plano_apartamento-1.png" alt="Plano Técnico" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Plano Técnico</h4>
+                            <p>Dimensiones y distribución</p>
+                        </div>
+                    </div>
+                    <div class="galeria-item" onclick="openLightbox('media/vistas_small.png')">
+                        <img src="media/vistas_small.png" alt="Vistas Arquitectónicas" loading="lazy">
+                        <div class="galeria-overlay">
+                            <h4>Vistas Arquitectónicas</h4>
+                            <p>Frontal, posterior y laterales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="galeria-content" id="galeria-video">
+                <div class="galeria-grid">
+                    <div class="galeria-video">
+                        <video controls poster="media/para_publicidad.png">
+                            <source src="media/19__2_.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACION -->
+    <section id="ubicacion">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ubicación Privilegiada</span>
+                <h2 class="section-title">Donde Quieres Vivir</h2>
+                <p class="section-subtitle">Acceso directo a la Carretera Sánchez, junto a Plaza Aurora Mall</p>
+            </div>
+            
+            <div class="ubicacion-grid">
+                <div class="ubicacion-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.8!2d-70.123978!3d18.412997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI0JzQ2LjgiTiA3MMKwNycyNi4zIlc!5e0!3m2!1ses!2sdo!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                
+                <div class="ubicacion-info">
+                    <h3>San Cristóbal, República Dominicana</h3>
+                    
+                    <div class="ubicacion-address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Carretera Sánchez Km 2</strong>
+                            <p>Canastica, San Cristóbal<br>Junto a Plaza Aurora Mall</p>
+                        </div>
+                    </div>
+                    
+                    <div class="puntos-grid">
+                        <div class="punto-item">
+                            <div class="punto-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="punto-text">
+                                <strong>Plaza Aurora Mall</strong>
+                                <span>Adyacente</span>
+                            </div>
+                        </div>
+                        <div class="punto-item">
+                            <div class="punto-icon"><i class="fas fa-hospital"></i></div>
+                            <div class="punto-text">
+                                <strong>Hospital Regional</strong>
+                                <span>5 min</span>
+                            </div>
+                        </div>
+                        <div class="punto-item">
+                            <div class="punto-icon"><i class="fas fa-store"></i></div>
+                            <div class="punto-text">
+                                <strong>Supermercados</strong>
+                                <span>2 min</span>
+                            </div>
+                        </div>
+                        <div class="punto-item">
+                            <div class="punto-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="punto-text">
+                                <strong>Escuelas</strong>
+                                <span>3 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contáctanos</span>
+                <h2 class="section-title">¿Listo para tu Nuevo Hogar?</h2>
+                <p class="section-subtitle">Agenda una cita y conoce el proyecto</p>
+            </div>
+            
+            <div class="contacto-grid">
+                <div class="contacto-info">
+                    <h3>Información de Contacto</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="info-content">
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:+18495160687">+1 (849) 516-0687</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div class="info-content">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/18495160687" target="_blank">+1 (849) 516-0687</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <p><a href="mailto:ventas@archomhega.com">ventas@archomhega.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div class="info-content">
+                            <h4>Horario</h4>
+                            <p>Lun - Vie: 9:00 AM - 6:00 PM<br>Sáb: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contacto-form" id="contactForm" onsubmit="enviarFormulario(event)">
+                    <h3>Solicita Información</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" required placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" required placeholder="+1 (809) 000-0000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interes">Tipo de Interés</label>
+                        <select id="interes">
+                            <option value="">Selecciona una opción</option>
+                            <option value="Apartamento Piso 3 - $95,000">Apartamento Piso 3 - $95,000</option>
+                            <option value="Apartamento Piso 2 - $100,000">Apartamento Piso 2 - $100,000</option>
+                            <option value="Apartamento Piso 1 - $105,000">Apartamento Piso 1 - $105,000</option>
+                            <option value="Penthouse Duplex - $202,400">Penthouse Dúplex (Pisos 4-5) - $202,400</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" placeholder="¿En qué podemos ayudarte?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Don Octavio <span>I</span></h3>
+                    <p>Un proyecto residencial de Archomhega. Apartamentos de 3 habitaciones con acabados premium en San Cristóbal.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a onclick="scrollToSection('inicio')">Inicio</a></li>
+                        <li><a onclick="scrollToSection('proyecto')">Proyecto</a></li>
+                        <li><a onclick="scrollToSection('apartamento')">Apartamento</a></li>
+                        <li><a onclick="scrollToSection('unidades')">Unidades</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a onclick="scrollToSection('galeria')">Galería</a></li>
+                        <li><a onclick="scrollToSection('ubicacion')">Ubicación</a></li>
+                        <li><a onclick="scrollToSection('contacto')">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="tel:+18495160687"><i class="fas fa-phone"></i> +1 849 516 0687</a></li>
+                        <li><a href="mailto:ventas@archomhega.com"><i class="fas fa-envelope"></i> ventas@archomhega.com</a></li>
+                        <li><a href="https://wa.me/18495160687" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Residencial Don Octavio I - Archomhega</p>
+                <p>San Cristóbal, República Dominicana</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/18495160687?text=Hola,%20me%20interesa%20información%20sobre%20Residencial%20Don%20Octavio%20I" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ADMIN BUTTON -->
+    <button class="admin-float" onclick="openAdminPanel()" title="Panel de Administración">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- ADMIN PANEL -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-content">
+            <h3><i class="fas fa-lock"></i> Panel de Administración</h3>
+            
+            <div class="admin-login" id="adminLogin">
+                <input type="password" id="adminPassword" placeholder="Contraseña de administrador">
+                <button onclick="loginAdmin()">Acceder</button>
+            </div>
+            
+            <div class="admin-controls" id="adminControls">
+                <div class="admin-select">
+                    <label>Seleccionar Unidad</label>
+                    <select id="adminUnidadSelect" onchange="loadUnitStatus()">
+                        <option value="">-- Selecciona una unidad --</option>
+                    </select>
+                </div>
+                
+                <p style="margin: 1rem 0; font-weight: 600; color: var(--navy);">Estado actual: <span id="currentStatus">-</span></p>
+                
+                <div class="status-buttons">
+                    <button class="status-btn disponible" onclick="setStatus('disponible')">Disponible</button>
+                    <button class="status-btn reservado" onclick="setStatus('reservado')">Reservado</button>
+                    <button class="status-btn vendido" onclick="setStatus('vendido')">Vendido</button>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn-save" onclick="saveChanges()"><i class="fas fa-save"></i> Guardar</button>
+                    <button class="btn-close-admin" onclick="closeAdminPanel()">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close"><i class="fas fa-times"></i></button>
+        <img src="" alt="Imagen ampliada" id="lightboxImg">
+    </div>
+
+    <script>
+        // ==================== CONFIGURACION ====================
+        const ADMIN_PASSWORD = 'donoctavio2026';
+        const STORAGE_KEY = 'donoctavio_unidades';
+        
+        // Precios por nivel (Piso 3 mas barato, PH mas caro)
+        const PRECIOS = {
+            3: { base: 103093, final: 95000 },
+            2: { base: 108460, final: 100000 },
+            1: { base: 113978, final: 105000 },
+            'ph': { base: 220000, final: 202400 }
+        };
+        
+        const EDIFICIOS = ['A', 'B', 'C', 'D', 'E', 'F'];
+        
+        // Estado inicial: TODOS DISPONIBLES
+        function getDefaultUnidades() {
+            const unidades = {};
+            EDIFICIOS.forEach(ed => {
+                unidades[ed] = {
+                    1: 'disponible',
+                    2: 'disponible',
+                    3: 'disponible',
+                    'ph': 'disponible'
+                };
+            });
+            return unidades;
+        }
+        
+        function loadUnidades() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : getDefaultUnidades();
+        }
+        
+        function saveUnidades(unidades) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(unidades));
+        }
+        
+        let unidades = loadUnidades();
+        let selectedUnit = null;
+        let isAdmin = false;
+        let pendingStatus = null;
+
+        // ==================== PRELOADER ====================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+                startHeroSlider();
+                animateStats();
+            }, 2500);
+        });
+
+        // ==================== HERO SLIDER ====================
+        let slideIndex = 0;
+        function startHeroSlider() {
+            const slides = document.querySelectorAll('.hero-slide');
+            if (slides.length === 0) return;
+            setInterval(() => {
+                slides[slideIndex].classList.remove('active');
+                slideIndex = (slideIndex + 1) % slides.length;
+                slides[slideIndex].classList.add('active');
+            }, 5000);
+        }
+
+        // ==================== ANIMATE STATS ====================
+        function animateStats() {
+            document.querySelectorAll('.stat-value[data-count]').forEach(el => {
+                const target = parseInt(el.dataset.count);
+                let current = 0;
+                const step = target / 30;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        el.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        el.textContent = Math.floor(current);
+                    }
+                }, 50);
+            });
+        }
+
+        // ==================== NAVBAR SCROLL ====================
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ==================== NAVIGATION ====================
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== PLANOS TABS ====================
+        function showPlano(id, btn) {
+            document.querySelectorAll('.plano-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.plano-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ==================== GALERIA ====================
+        function showGallery(id, btn) {
+            document.querySelectorAll('.galeria-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.galeria-tab').forEach(b => b.classList.remove('active'));
+            document.getElementById('galeria-' + id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // ==================== LIGHTBOX ====================
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // ==================== EDIFICIOS ====================
+        function renderEdificios() {
+            const grid = document.getElementById('edificiosGrid');
+            grid.innerHTML = EDIFICIOS.map(ed => {
+                const disponibles = Object.values(unidades[ed]).filter(s => s === 'disponible').length;
+                return '<div class="edificio-card" id="edificio-' + ed + '">' +
+                    '<div class="edificio-header">' +
+                        '<h4>Edificio ' + ed + '</h4>' +
+                        '<span>' + disponibles + ' disponibles</span>' +
+                    '</div>' +
+                    '<div class="pisos-list">' +
+                        '<div class="piso-item ' + unidades[ed]['ph'] + '" onclick="selectUnit(\'' + ed + '\', \'ph\')">' +
+                            '<span>PH Duplex (4-5)</span>' +
+                            '<span class="piso-status">' + getStatusText(unidades[ed]['ph']) + '</span>' +
+                        '</div>' +
+                        '<div class="piso-item ' + unidades[ed][3] + '" onclick="selectUnit(\'' + ed + '\', 3)">' +
+                            '<span>Piso 3</span>' +
+                            '<span class="piso-status">' + getStatusText(unidades[ed][3]) + '</span>' +
+                        '</div>' +
+                        '<div class="piso-item ' + unidades[ed][2] + '" onclick="selectUnit(\'' + ed + '\', 2)">' +
+                            '<span>Piso 2</span>' +
+                            '<span class="piso-status">' + getStatusText(unidades[ed][2]) + '</span>' +
+                        '</div>' +
+                        '<div class="piso-item ' + unidades[ed][1] + '" onclick="selectUnit(\'' + ed + '\', 1)">' +
+                            '<span>Piso 1</span>' +
+                            '<span class="piso-status">' + getStatusText(unidades[ed][1]) + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+        
+        function getStatusText(status) {
+            return status === 'disponible' ? 'Libre' : status === 'reservado' ? 'Reservado' : 'Vendido';
+        }
+
+        // ==================== SELECT UNIT ====================
+        function selectUnit(edificio, piso) {
+            const status = unidades[edificio][piso];
+            if (status === 'vendido') return;
+            
+            selectedUnit = { edificio: edificio, piso: piso };
+            
+            document.querySelectorAll('.edificio-card').forEach(c => c.classList.remove('selected'));
+            document.getElementById('edificio-' + edificio).classList.add('selected');
+            
+            const isPH = piso === 'ph';
+            const precio = PRECIOS[piso];
+            const ahorro = precio.base - precio.final;
+            
+            document.getElementById('detailTitle').textContent = 'Edificio ' + edificio + ' - ' + (isPH ? 'Penthouse Duplex (Pisos 4-5)' : 'Piso ' + piso);
+            document.getElementById('detailHabs').textContent = isPH ? '4' : '3';
+            document.getElementById('detailBanos').textContent = isPH ? '3' : '2';
+            document.getElementById('detailArea').textContent = isPH ? '220 m2' : '130 m2';
+            document.getElementById('detailParqueo').textContent = isPH ? '2' : '1';
+            document.getElementById('detailPrecioBase').textContent = '$' + precio.base.toLocaleString();
+            document.getElementById('detailPrecioFinal').textContent = '$' + precio.final.toLocaleString();
+            document.getElementById('detailAhorro').innerHTML = '<i class="fas fa-tag"></i> Ahorras $' + ahorro.toLocaleString();
+            
+            document.getElementById('unidadDetail').classList.add('active');
+            document.getElementById('unidadDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function closeDetail() {
+            document.getElementById('unidadDetail').classList.remove('active');
+            document.querySelectorAll('.edificio-card').forEach(c => c.classList.remove('selected'));
+            selectedUnit = null;
+        }
+
+        // ==================== RESERVAR ====================
+        function reservarUnidad() {
+            if (!selectedUnit) return;
+            
+            var edificio = selectedUnit.edificio;
+            var piso = selectedUnit.piso;
+            var isPH = piso === 'ph';
+            var precio = PRECIOS[piso];
+            var tipoUnidad = isPH ? 'Penthouse Duplex (Pisos 4-5)' : 'Apartamento Piso ' + piso;
+            
+            var msg = '🏠 *Reserva Residencial Don Octavio I*\n\n' +
+                '📍 *Unidad:* Edificio ' + edificio + ' - ' + tipoUnidad + '\n' +
+                '💰 *Precio:* $' + precio.final.toLocaleString() + '\n' +
+                '📐 *Area:* ' + (isPH ? '220' : '130') + ' m2\n' +
+                '🛏️ *Habitaciones:* ' + (isPH ? '4' : '3') + '\n' +
+                '🚿 *Banos:* ' + (isPH ? '3' : '2') + '\n' +
+                '🚗 *Parqueos:* ' + (isPH ? '2' : '1') + '\n\n' +
+                'Deseo mas informacion sobre esta unidad.';
+
+            window.open('https://wa.me/18495160687?text=' + encodeURIComponent(msg), '_blank');
+        }
+
+        // ==================== FORMULARIO ====================
+        function enviarFormulario(e) {
+            e.preventDefault();
+            
+            var nombre = document.getElementById('nombre').value;
+            var telefono = document.getElementById('telefono').value;
+            var email = document.getElementById('email').value || 'No proporcionado';
+            var interes = document.getElementById('interes').value || 'No especificado';
+            var mensaje = document.getElementById('mensaje').value || 'Solicito informacion';
+
+            var msg = '🏠 *Consulta Residencial Don Octavio I*\n\n' +
+                '👤 *Nombre:* ' + nombre + '\n' +
+                '📞 *Telefono:* ' + telefono + '\n' +
+                '📧 *Email:* ' + email + '\n' +
+                '🏢 *Interes:* ' + interes + '\n\n' +
+                '💬 *Mensaje:*\n' + mensaje;
+
+            window.open('https://wa.me/18495160687?text=' + encodeURIComponent(msg), '_blank');
+            document.getElementById('contactForm').reset();
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function openAdminPanel() {
+            document.getElementById('adminPanel').classList.add('active');
+            if (isAdmin) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminControls').classList.add('active');
+            }
+        }
+        
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+        
+        function loginAdmin() {
+            var pwd = document.getElementById('adminPassword').value;
+            if (pwd === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminControls').classList.add('active');
+                populateAdminSelect();
+            } else {
+                alert('Contrasena incorrecta');
+            }
+        }
+        
+        function populateAdminSelect() {
+            var select = document.getElementById('adminUnidadSelect');
+            var options = '<option value="">-- Selecciona una unidad --</option>';
+            EDIFICIOS.forEach(function(ed) {
+                options += '<option value="' + ed + '-ph">Edificio ' + ed + ' - PH Duplex (4-5)</option>';
+                [3, 2, 1].forEach(function(p) {
+                    options += '<option value="' + ed + '-' + p + '">Edificio ' + ed + ' - Piso ' + p + '</option>';
+                });
+            });
+            select.innerHTML = options;
+        }
+        
+        function loadUnitStatus() {
+            var val = document.getElementById('adminUnidadSelect').value;
+            if (!val) {
+                document.getElementById('currentStatus').textContent = '-';
+                pendingStatus = null;
+                return;
+            }
+            var parts = val.split('-');
+            var ed = parts[0];
+            var piso = parts[1] === 'ph' ? 'ph' : parseInt(parts[1]);
+            var status = unidades[ed][piso];
+            document.getElementById('currentStatus').textContent = getStatusText(status);
+            pendingStatus = null;
+            
+            document.querySelectorAll('.status-btn').forEach(function(b) { b.classList.remove('active'); });
+        }
+        
+        function setStatus(status) {
+            pendingStatus = status;
+            document.querySelectorAll('.status-btn').forEach(function(b) { b.classList.remove('active'); });
+            document.querySelector('.status-btn.' + status).classList.add('active');
+        }
+        
+        function saveChanges() {
+            var val = document.getElementById('adminUnidadSelect').value;
+            if (!val || !pendingStatus) {
+                alert('Selecciona una unidad y un estado');
+                return;
+            }
+            
+            var parts = val.split('-');
+            var ed = parts[0];
+            var piso = parts[1] === 'ph' ? 'ph' : parseInt(parts[1]);
+            unidades[ed][piso] = pendingStatus;
+            saveUnidades(unidades);
+            renderEdificios();
+            loadUnitStatus();
+            alert('Cambios guardados correctamente');
+        }
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEdificios();
+            populateAdminSelect();
+        });
+
+        document.getElementById('adminPanel').addEventListener('click', function(e) {
+            if (e.target.id === 'adminPanel') closeAdminPanel();
+        });
+
+        console.log('%c🏠 Residencial Don Octavio I', 'color: #B8860B; font-size: 24px; font-weight: bold;');
+        console.log('%cShowroom Inmersivo - Archomhega', 'color: #0C1929; font-size: 14px;');
+    </script>
+</body>
+</html>
